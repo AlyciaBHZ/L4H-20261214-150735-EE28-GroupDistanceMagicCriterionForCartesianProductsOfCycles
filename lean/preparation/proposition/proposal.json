@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m,n\\ge 3$ be integers",
+      "id": "cycle-lengths",
+      "lean_fragment": "  ∀ (m n : ℕ), 3 ≤ m → 3 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a finite abelian group of even order $mn$",
+      "id": "group-order",
+      "lean_fragment": "    ∀ (Γ : Type) [AddCommGroup Γ] [Fintype Γ],\n      Fintype.card Γ = m * n → Even (m * n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The group is written additively, and $r$ is the least positive integer annihilating every element of $\\Gamma$.",
+      "id": "group-exponent",
+      "lean_fragment": "      ∀ r : ℕ, AddMonoid.exponent Γ = r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $C_s$ is the simple cycle of length $s$, and $N(v)$ denotes the open neighborhood of $v$ in the product graph.",
+      "id": "cartesian-neighborhood",
+      "lean_fragment": "((SimpleGraph.cycleGraph m).boxProd (SimpleGraph.cycleGraph n)).neighborFinset v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $\\Gamma$-distance magic labeling is a bijection $\\ell\\colon V(C_m\\square C_n)\\to\\Gamma$",
+      "id": "labeling-bijection",
+      "lean_fragment": "∃ label : (Fin m × Fin n) ≃ Γ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for which some $\\mu\\in\\Gamma$ satisfies\n\n$$\n\\sum_{u\\in N(v)} \\ell(u)=\\mu\n$$\nfor every vertex $v$.",
+      "id": "uniform-neighbor-sum",
+      "lean_fragment": "∃ μ : Γ,\n            ∀ v : Fin m × Fin n,\n              ∑ u ∈ ((SimpleGraph.cycleGraph m).boxProd (SimpleGraph.cycleGraph n)).neighborFinset v,\n                label u = μ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nf(s)=\\begin{cases}\ns/4 & \\text{if }s\\equiv 0\\pmod{4},\\\\\ns/2 & \\text{if }s\\equiv 2\\pmod{4},\\\\\ns & \\text{if }s\\text{ is odd}.\n\\end{cases}\n$$",
+      "id": "cycle-factor",
+      "lean_fragment": "  let cycleFactor (s : ℕ) : ℕ :=\n    if s % 4 = 0 then s / 4 else if s % 4 = 2 then s / 2 else s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n2r\\min\\{f(m),f(n),\\gcd(m,n)\\}\\ge \\operatorname{lcm}(m,n),\n$$",
+      "id": "numerical-bound",
+      "lean_fragment": "Nat.lcm m n ≤ 2 * r * min (cycleFactor m) (min (cycleFactor n) (Nat.gcd m n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that the Cartesian product $C_m\\square C_n$ admits a $\\Gamma$-distance magic labeling if and only if\n\n$$\n2r\\min\\{f(m),f(n),\\gcd(m,n)\\}\\ge \\operatorname{lcm}(m,n),\n$$",
+      "id": "biconditional",
+      "lean_fragment": "        ((∃ label : (Fin m × Fin n) ≃ Γ, ∃ μ : Γ,\n            ∀ v : Fin m × Fin n,\n              ∑ u ∈ ((SimpleGraph.cycleGraph m).boxProd (SimpleGraph.cycleGraph n)).neighborFinset v,\n                label u = μ) ↔\n          Nat.lcm m n ≤ 2 * r * min (cycleFactor m) (min (cycleFactor n) (Nat.gcd m n)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7ba58bc0dc590947388032972e19265d4e12079e",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean statement expresses the conjecture for all allowed cycle lengths and all abelian groups of the required even order. It pairs bijective labels with a common sum over open neighborhoods and records the threshold as a biconditional. The cited counterexample uses cycles of lengths three and twenty four and forces a repeated label even though the numerical bound holds.",
+      "credit": "Sylwia Cichacz, Paweł Dyrlaga, and Dalibor Froncek proposed Conjecture Four dot One and proved the two necessary bounds in the same paper. Dalibor Froncek introduced group distance magic labeling. Trureturing supplied the counterexample to sufficiency.",
+      "motivation": "The paper asks whether two necessary bounds combine into a complete test for a prescribed abelian label group. Such a test would decide labelability using only the two cycle lengths and the exponent of that group.",
+      "statement": "Let $m,n\\ge 3$ be integers, and let $\\Gamma$ be a finite abelian group of even order $mn$ and exponent $r$. The conjecture asserts that the Cartesian product $C_m\\square C_n$ admits a $\\Gamma$-distance magic labeling if and only if\n\n$$\n2r\\min\\{f(m),f(n),\\gcd(m,n)\\}\\ge \\operatorname{lcm}(m,n),\n$$\nwhere\n\n$$\nf(s)=\\begin{cases}\ns/4 & \\text{if }s\\equiv 0\\pmod{4},\\\\\ns/2 & \\text{if }s\\equiv 2\\pmod{4},\\\\\ns & \\text{if }s\\text{ is odd}.\n\\end{cases}\n$$",
+      "title": "Cichacz–Dyrlaga–Froncek Conjecture 4.1 on group distance magic labelings of Cartesian products of two cycles"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 陈述覆盖所有允许的圈长和每个指定偶数阶的阿贝尔群。它用双射和统一的开邻域和表达标号存在性，并保留与数值界的双向等价。所引反例取长度为三和二十四的两个圈，数值界成立时仍会迫使标号重复。",
+      "credit": "Sylwia Cichacz、Paweł Dyrlaga 和 Dalibor Froncek 共同提出猜想四点一，并在同一篇论文证明两个必要界。Dalibor Froncek 引入群距离幻标号。Trureturing 给出否证充分性的反例。",
+      "motivation": "论文探问能否把两个必要界合成给定阿贝尔群的完整判据。这样的判据只需两个圈的长度与群的指数，就能判断乘积图能否使用该群作距离幻标号。",
+      "statement": "设 $m,n\\ge 3$ 为整数，$\\Gamma$ 为阶等于偶数 $mn$、指数为 $r$ 的有限阿贝尔群。该猜想断言，笛卡尔积 $C_m\\square C_n$ 存在 $\\Gamma$-距离幻标号，当且仅当\n\n$$\n2r\\min\\{f(m),f(n),\\gcd(m,n)\\}\\ge \\operatorname{lcm}(m,n),\n$$\n其中\n\n$$\nf(s)=\\begin{cases}\ns/4 & s\\equiv 0\\pmod{4},\\\\\ns/2 & s\\equiv 2\\pmod{4},\\\\\ns & s\\equiv 1\\pmod{2}.\n\\end{cases}\n$$",
+      "title": "Cichacz、Dyrlaga 与 Froncek 关于两个圈的笛卡尔积的群距离幻标号猜想 4.1"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-150735-EE28-GroupDistanceMagicCriterionForCartesianProductsOfCycles",
+  "review_scope": {
+    "boundary_cases": "三角形在最小允许圈长三时有两个不同的开邻点。两圈都为奇数时乘积为奇数，排除在猜想的显式前提外。分段函数覆盖模四的全部剩余类。数值界包含等号，等长圈也在量化范围内。",
+    "correspondence": {
+      "conclusion": "同一个给定群的距离幻标号存在性与指数数值界成双向等价。数值界左侧的三项取最小值，界允许等号。",
+      "correspondence": "逐条引文覆盖圈长、群和阶、群指数、积图邻域、双射、统一邻域和、分段函数、数值界及双向等价。用标准圈顶点编号把原图识别为两个 Fin 的乘积。沿该识别传递双射与开邻域和。",
+      "definitions": "第 2 页第 1 节定义笛卡尔积和开邻域，第 3 页定义给定群的距离幻标号并以至少为三的整数为圈长，第 4 页第 2 节定义群指数，第 9 页第 3 节定义分段函数。Lean 分别使用 Fin、cycleGraph、boxProd、neighborFinset、等价、固定群元素、加法群指数和自然数分段函数。 https://arxiv.org/pdf/1905.04946v1#page=2 https://arxiv.org/pdf/1905.04946v1#page=3 https://arxiv.org/pdf/1905.04946v1#page=4 https://arxiv.org/pdf/1905.04946v1#page=9",
+      "hypotheses": "任取两个至少为三的圈长和每个阶为其乘积的有限阿贝尔群，且乘积为偶数。指数由所选群唯一确定。第 4 页提到偶数阶群的指数为偶数，这是前提的推论。",
+      "reviewer": "site-review-hVnmRpVTaAPJt5dJxVtKq-Y4A69Fp6HW-oYfrjnDkHw",
+      "scope": "来源审核以冻结 README、Target、登记详情、原文和固定上游声明为据。英文证据片段取自冻结题面，中文题面通过登记快照核对。Lean 结论限于静态陈述对应。反例及其证明桥接按给定快照作静态核对。",
+      "source_statement": "《Group distance magic Cartesian product of two cycles》arXiv:1905.04946v1 第 4 节猜想 4.1，印刷页码和 PDF 页码均为 16。冻结 README 第 5–18 行陈述完整判据，第 22 行给出出处，第 26–31 行展开定义。 https://arxiv.org/pdf/1905.04946v1#page=16"
+    },
+    "dependencies": "目标只导入 Mathlib。原文定理 3.1 和 3.2 提供必要性。固定 Trureturing 声明展开标号谓词后与目标同形，result 给出否证，实施件引用该声明。 https://arxiv.org/pdf/1905.04946v1#page=9 https://arxiv.org/pdf/1905.04946v1#page=12 https://github.com/the-omega-institute/trureturing/blob/86d77ee66fa486b65f0e8b407a49cf92c882aa6d/D5/S3/Combinatorics/Graph/CartesianProduct/CichaczTorusRefutation.lean#L128",
+    "domains": "圈长与指数用自然数。群用带 AddCommGroup 和 Fintype 实例的 Type 载体。任意有限阿贝尔群可在标准有限载体上转移群结构，阶、指数和标号存在性均由加法群同构保持。",
+    "nonvacuity": "圈长四、四和四维二元向量加法群给出界等号成立且存在标号的实例。圈长三、二十四和 ZMod 6 × ZMod 6 × ZMod 2 给出严格满足界而无法标号的实例。",
+    "preparer": "site-publication-7ba58bc0dc590947388032972e19265d4e12079e",
+    "reviewer": "site-review-hVnmRpVTaAPJt5dJxVtKq-Y4A69Fp6HW-oYfrjnDkHw",
+    "source_sha256": "eb28abca10d872ca713d5e60daa7e15f5ce72206834f8a3c55ff7e91db577a43",
+    "target_digest": "52aec0ab104dedc86c6cbe513fe853a471ec4d2a66c39e1e1bcece1390ba34bd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sylwia Cichacz",
+      "Paweł Dyrlaga",
+      "Dalibor Froncek"
+    ],
+    "locator": "Section Four, Conjecture Four dot One, page sixteen of the first arXiv version.",
+    "path": "README.md",
+    "prior_credit": "The original paper's Theorems Three dot One and Three dot Two give necessary conditions. Trureturing later refuted the sufficient implication with a formally verified counterexample.",
+    "revision": "7ba58bc0dc590947388032972e19265d4e12079e",
+    "sha256": "eb28abca10d872ca713d5e60daa7e15f5ce72206834f8a3c55ff7e91db577a43"
+  },
+  "source_digest": "eb28abca10d872ca713d5e60daa7e15f5ce72206834f8a3c55ff7e91db577a43",
+  "sources": {
+    "README.md": {
+      "sha256": "eb28abca10d872ca713d5e60daa7e15f5ce72206834f8a3c55ff7e91db577a43"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let cycleFactor (s : ℕ) : ℕ :=\n    if s % 4 = 0 then s / 4 else if s % 4 = 2 then s / 2 else s\n  ∀ (m n : ℕ), 3 ≤ m → 3 ≤ n →\n    ∀ (Γ : Type) [AddCommGroup Γ] [Fintype Γ],\n      Fintype.card Γ = m * n → Even (m * n) →\n      ∀ r : ℕ, AddMonoid.exponent Γ = r →\n        ((∃ label : (Fin m × Fin n) ≃ Γ, ∃ μ : Γ,\n            ∀ v : Fin m × Fin n,\n              ∑ u ∈ ((SimpleGraph.cycleGraph m).boxProd (SimpleGraph.cycleGraph n)).neighborFinset v,\n                label u = μ) ↔\n          Nat.lcm m n ≤ 2 * r * min (cycleFactor m) (min (cycleFactor n) (Nat.gcd m n)))\n",
+    "state": "preparing",
+    "target_digest": "52aec0ab104dedc86c6cbe513fe853a471ec4d2a66c39e1e1bcece1390ba34bd"
+  },
+  "target_id": "proposition"
+}

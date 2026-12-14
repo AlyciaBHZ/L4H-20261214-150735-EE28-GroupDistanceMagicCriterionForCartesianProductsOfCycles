@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "52aec0ab104dedc86c6cbe513fe853a471ec4d2a66c39e1e1bcece1390ba34bd",
-      "source": {
-        "revision": "7ba58bc0dc590947388032972e19265d4e12079e",
-        "path": "README.md",
-        "sha256": "eb28abca10d872ca713d5e60daa7e15f5ce72206834f8a3c55ff7e91db577a43",
-        "authors": [
-          "Sylwia Cichacz",
-          "Paweł Dyrlaga",
-          "Dalibor Froncek"
-        ],
-        "locator": "Section Four, Conjecture Four dot One, page sixteen of the first arXiv version.",
-        "prior_credit": "The original paper's Theorems Three dot One and Three dot Two give necessary conditions. Trureturing later refuted the sufficient implication with a formally verified counterexample."
-      },
       "reading": {
         "en": {
           "statement": "Let $m,n\\ge 3$ be integers, and let $\\Gamma$ be a finite abelian group of even order $mn$ and exponent $r$. The conjecture asserts that the Cartesian product $C_m\\square C_n$ admits a $\\Gamma$-distance magic labeling if and only if\n\n$$\n2r\\min\\{f(m),f(n),\\gcd(m,n)\\}\\ge \\operatorname{lcm}(m,n),\n$$\nwhere\n\n$$\nf(s)=\\begin{cases}\ns/4 & \\text{if }s\\equiv 0\\pmod{4},\\\\\ns/2 & \\text{if }s\\equiv 2\\pmod{4},\\\\\ns & \\text{if }s\\text{ is odd}.\n\\end{cases}\n$$",
@@ -37,7 +23,45 @@
           "title": "Cichacz、Dyrlaga 与 Froncek 关于两个圈的笛卡尔积的群距离幻标号猜想 4.1",
           "value": "该猜想检验能否仅凭两个圈的长度和阿贝尔群的指数，通过一个数值不等式判定该群能否为这一笛卡尔积提供距离幻标号。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "三角形在最小允许圈长三时有两个不同的开邻点。两圈都为奇数时乘积为奇数，排除在猜想的显式前提外。分段函数覆盖模四的全部剩余类。数值界包含等号，等长圈也在量化范围内。",
+        "correspondence": {
+          "conclusion": "同一个给定群的距离幻标号存在性与指数数值界成双向等价。数值界左侧的三项取最小值，界允许等号。",
+          "correspondence": "逐条引文覆盖圈长、群和阶、群指数、积图邻域、双射、统一邻域和、分段函数、数值界及双向等价。用标准圈顶点编号把原图识别为两个 Fin 的乘积。沿该识别传递双射与开邻域和。",
+          "definitions": "第 2 页第 1 节定义笛卡尔积和开邻域，第 3 页定义给定群的距离幻标号并以至少为三的整数为圈长，第 4 页第 2 节定义群指数，第 9 页第 3 节定义分段函数。Lean 分别使用 Fin、cycleGraph、boxProd、neighborFinset、等价、固定群元素、加法群指数和自然数分段函数。 https://arxiv.org/pdf/1905.04946v1#page=2 https://arxiv.org/pdf/1905.04946v1#page=3 https://arxiv.org/pdf/1905.04946v1#page=4 https://arxiv.org/pdf/1905.04946v1#page=9",
+          "hypotheses": "任取两个至少为三的圈长和每个阶为其乘积的有限阿贝尔群，且乘积为偶数。指数由所选群唯一确定。第 4 页提到偶数阶群的指数为偶数，这是前提的推论。",
+          "reviewer": "site-review-hVnmRpVTaAPJt5dJxVtKq-Y4A69Fp6HW-oYfrjnDkHw",
+          "scope": "来源审核以冻结 README、Target、登记详情、原文和固定上游声明为据。英文证据片段取自冻结题面，中文题面通过登记快照核对。Lean 结论限于静态陈述对应。反例及其证明桥接按给定快照作静态核对。",
+          "source_statement": "《Group distance magic Cartesian product of two cycles》arXiv:1905.04946v1 第 4 节猜想 4.1，印刷页码和 PDF 页码均为 16。冻结 README 第 5–18 行陈述完整判据，第 22 行给出出处，第 26–31 行展开定义。 https://arxiv.org/pdf/1905.04946v1#page=16"
+        },
+        "dependencies": "目标只导入 Mathlib。原文定理 3.1 和 3.2 提供必要性。固定 Trureturing 声明展开标号谓词后与目标同形，result 给出否证，实施件引用该声明。 https://arxiv.org/pdf/1905.04946v1#page=9 https://arxiv.org/pdf/1905.04946v1#page=12 https://github.com/the-omega-institute/trureturing/blob/86d77ee66fa486b65f0e8b407a49cf92c882aa6d/D5/S3/Combinatorics/Graph/CartesianProduct/CichaczTorusRefutation.lean#L128",
+        "domains": "圈长与指数用自然数。群用带 AddCommGroup 和 Fintype 实例的 Type 载体。任意有限阿贝尔群可在标准有限载体上转移群结构，阶、指数和标号存在性均由加法群同构保持。",
+        "evidence": {
+          "audit_sha256": "18f9932fc2fa74cec79fbb24d71172f80c04e0ccfa6ff33e98112693cce7d4cb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f5531c723674b3301a1fda2cb834c69e0beb26b76c1c0052f34f45ccf6e7ad11"
+        },
+        "nonvacuity": "圈长四、四和四维二元向量加法群给出界等号成立且存在标号的实例。圈长三、二十四和 ZMod 6 × ZMod 6 × ZMod 2 给出严格满足界而无法标号的实例。",
+        "preparer": "site-publication-7ba58bc0dc590947388032972e19265d4e12079e",
+        "reviewer": "site-review-hVnmRpVTaAPJt5dJxVtKq-Y4A69Fp6HW-oYfrjnDkHw",
+        "source_sha256": "eb28abca10d872ca713d5e60daa7e15f5ce72206834f8a3c55ff7e91db577a43",
+        "target_digest": "52aec0ab104dedc86c6cbe513fe853a471ec4d2a66c39e1e1bcece1390ba34bd"
+      },
+      "source": {
+        "authors": [
+          "Sylwia Cichacz",
+          "Paweł Dyrlaga",
+          "Dalibor Froncek"
+        ],
+        "locator": "Section Four, Conjecture Four dot One, page sixteen of the first arXiv version.",
+        "path": "README.md",
+        "prior_credit": "The original paper's Theorems Three dot One and Three dot Two give necessary conditions. Trureturing later refuted the sufficient implication with a formally verified counterexample.",
+        "revision": "7ba58bc0dc590947388032972e19265d4e12079e",
+        "sha256": "eb28abca10d872ca713d5e60daa7e15f5ce72206834f8a3c55ff7e91db577a43"
+      },
+      "state": "ready",
+      "target_digest": "52aec0ab104dedc86c6cbe513fe853a471ec4d2a66c39e1e1bcece1390ba34bd"
     }
   }
 }

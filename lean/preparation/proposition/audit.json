@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "长度三保留，长度二及以下排除。若两圈均为三，圈长本身合法，该实例由另一条的偶数阶条件排除。",
+      "clause": "cycle-lengths",
+      "conclusion": "允许的圈长有序对和论文约定完全一致。",
+      "definitions": "至少为三的整数与满足同样下界的自然数一一对应。Fin m 与 Fin n 提供两圈的顶点下标。",
+      "dependencies": "自然数序与有限下标。论文第 2–3 页定理 1.1、1.2 明示圈长范围。",
+      "hypotheses": "3 ≤ m 与 3 ≤ n 各为含等号的前提。允许等长，也允许任一圈更长。",
+      "nonvacuity": "三和二十四同时满足两条长度下界。",
+      "quantifiers": "m 和 n 分别全称量化，两个下界先于群量词。",
+      "scope_and_credit": "README 第 5 行起句与 Target 第 8 行逐字命中。 https://arxiv.org/pdf/1905.04946v1#page=2 https://arxiv.org/pdf/1905.04946v1#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两个奇数圈被偶性前提排除。偶数乘积允许循环和非循环群。",
+      "clause": "group-order",
+      "conclusion": "同一个群 Γ 用在阶条件、指数和标号存在性中，结论对每个这样的群分别成立才会满足原猜想。",
+      "definitions": "AddCommGroup 给出加法阿贝尔群，Fintype 提供有限载体。Fintype.card Γ 等于 m * n。任一有限阿贝尔群也可经有限集合双射传递到同阶的标准有限类型。",
+      "dependencies": "有限类型基数、自然数乘法和偶性。论文第 4 页按定理 1.5 将讨论限制于偶数阶。",
+      "hypotheses": "群阶等于两个圈长的乘积，随后要求该乘积为偶数。通过阶等式即为偶数群阶。它等价于至少一个圈长为偶数。",
+      "nonvacuity": "ZMod 6 × ZMod 6 × ZMod 2 有 72 个元素，适合圈长三与二十四。",
+      "quantifiers": "对每对允许的圈长全称量化群载体和群、有限类型实例，原题对应每个给定标号群。",
+      "scope_and_credit": "README 第 5 行的群阶文字与 Target 第 9–10 行逐字命中。 https://arxiv.org/pdf/1905.04946v1#page=4 https://arxiv.org/pdf/1905.04946v1#page=16",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "r 等于零的实例无法满足指数等式。在同阶群之间 r 可以不同。",
+      "clause": "group-exponent",
+      "conclusion": "数值界中的 r 与原文指数相同，所有合格群均有 r 的一个有效取值。",
+      "definitions": "有限群指数等于所有元素阶的最小公倍数。正整数统一湮灭全群等价于它是所有元素阶的公倍数。加法版本使用自然数倍。",
+      "dependencies": "Mathlib 的 AddMonoid.exponent 和有限群元素阶。固定声明第 51–54 行计算反例指数。",
+      "hypotheses": "有限群的所有元素阶均为正，指数为正。偶数阶群有二阶元素，因此指数自动为偶数。",
+      "nonvacuity": "反例群的三因子指数为六、六、二，乘积指数为其最小公倍数六。",
+      "quantifiers": "固定 Γ 及其结构后量化 r，等式前提选定其唯一实际指数。",
+      "scope_and_credit": "README 第 31 行的加法与指数定义和 Target 第 11 行逐字命中。 https://arxiv.org/pdf/1905.04946v1#page=4 https://github.com/the-omega-institute/trureturing/blob/86d77ee66fa486b65f0e8b407a49cf92c882aa6d/D5/S3/Combinatorics/Graph/CartesianProduct/CichaczTorusRefutation.lean#L51",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "长度三中前驱和后继仍是两个不同顶点。每个坐标跨端点时按模环绕。",
+      "clause": "cartesian-neighborhood",
+      "conclusion": "有限集合恰含四个开邻点，各顶点被统计一次。它与原文笛卡尔积的开邻域一致。",
+      "definitions": "cycleGraph 在长度至少为三时按循环下标的前驱、后继连边。boxProd 中每条边在一个坐标沿圈移动，另一个坐标固定。neighborFinset 枚举邻点集合。",
+      "dependencies": "Mathlib SimpleGraph.cycleGraph、boxProd 和 neighborFinset。固定声明第 56–66 行对反例写出四项邻域和。",
+      "hypotheses": "两个长度至少为三，前驱与后继各自有别。横向移动和纵向移动所得顶点也各不相同。",
+      "nonvacuity": "在三乘二十四的积中，顶点 (0,0) 的邻点是 (2,0)、(1,0)、(0,23)、(0,1)。",
+      "quantifiers": "对每个乘积顶点 v 取其邻域，Fin m × Fin n 给出全部顶点。",
+      "scope_and_credit": "README 第 26 行首句与 Target 第 14 行的图邻域子项逐字命中。 https://arxiv.org/pdf/1905.04946v1#page=2 https://github.com/the-omega-institute/trureturing/blob/86d77ee66fa486b65f0e8b407a49cf92c882aa6d/D5/S3/Combinatorics/Graph/CartesianProduct/CichaczTorusRefutation.lean#L56",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "任何一对不同顶点出现同一标号即违反单射。",
+      "clause": "labeling-bijection",
+      "conclusion": "每个顶点有一个标号，每个群元素恰好使用一次，和原文的双射要求一致。",
+      "definitions": "Lean 类型等价由带逆函数的双射给出。集合间任一双射可指定其唯一逆像函数而得到类型等价。",
+      "dependencies": "类型等价与函数单射、满射。固定反例在第 143 行使用 label.injective。",
+      "hypotheses": "顶点集有 m * n 个元素，满足阶前提的 Γ 与其等势。统一和另外限制允许使用的双射。",
+      "nonvacuity": "反例群的阶足以给每个顶点一个不同的标号。等和条件强制重复，排除所有此类双射。",
+      "quantifiers": "为当前参数存在一个给全部顶点赋值的 label，和同一个群上的统一和条件合用。",
+      "scope_and_credit": "README 第 26 行的双射短语与 Target 第 12 行的存在双射子项逐字命中。 https://arxiv.org/pdf/1905.04946v1#page=3 https://github.com/the-omega-institute/trureturing/blob/86d77ee66fa486b65f0e8b407a49cf92c882aa6d/D5/S3/Combinatorics/Graph/CartesianProduct/CichaczTorusRefutation.lean#L139",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "μ 可以是加法单位元。量化也允许非零共同和。",
+      "clause": "uniform-neighbor-sum",
+      "conclusion": "一个 label 配一个共同常数，等价于原文第 3 页对所有顶点权重的要求。",
+      "definitions": "求和把 label 应用于有限开邻域中的每个顶点，以 Γ 的加法累加。",
+      "dependencies": "依赖等价的函数应用、Finset.sum 和加法交换群。反例比较两顶点的邻域和以消去共有项，共同常数的值不参与差式。",
+      "hypotheses": "加法交换性使有限集合求和独立于枚举顺序。μ 可取 Γ 中任一元素。",
+      "nonvacuity": "取 m=n=4，群为两份二元二维向量加法群的乘积。用顺序 00、01、11、10 编号各圈，两邻点标号之和为 11。乘积标号取两个编号的有序对，另一个坐标的两次重复贡献相消，得到常数 (11,11)。",
+      "quantifiers": "先存在一个 μ，再对每个顶点 v 要求邻域和等于该同一个 μ。",
+      "scope_and_credit": "README 第 26–31 行的共同常数和求和片段与 Target 第 12–15 行的对应子项逐字命中。 https://arxiv.org/pdf/1905.04946v1#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小的允许 s 是三，返回三。s 为四或六分别取第一、第二分支，返回一、三。",
+      "clause": "cycle-factor",
+      "conclusion": "两处 cycleFactor 值分别等于原文的 f(m) 和 f(n)。",
+      "definitions": "模四余数为零时除以四，为二时除以二。其余余数一和三正好为奇数，返回 s。",
+      "dependencies": "自然数模、除法和三种条件分支。原文第 9 页在定理 3.1 前定义 f。",
+      "hypotheses": "被调用的 s 至少为三。前两个分支的除数整除 s，因此自然数除法精确。",
+      "nonvacuity": "反例用到 s 为三和二十四，得到三和六。取合法圈对三、六也能进入第二分支。",
+      "quantifiers": "局部分段函数作用于自然数 s，在目标中只用于 m 和 n。",
+      "scope_and_credit": "README 第 12–18 行的分段公式与 Target 第 6–7 行逐字命中。 https://arxiv.org/pdf/1905.04946v1#page=9",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=n=4 且 r=2 时，最小项为一，两侧均等于四。原文与 Lean 都包含等号。",
+      "clause": "numerical-bound",
+      "conclusion": "Lean 把最小公倍数置于 ≤ 左侧，等同于原文用 ≥ 表示的阈值。",
+      "definitions": "Nat.gcd、Nat.lcm 分别取最大公因数和最小公倍数。自然数全序下嵌套二元 min 等于三元最小值。",
+      "dependencies": "依赖自然数 gcd、lcm、min 及乘法单调性。第 9、12 页定理 3.1、3.2 的两个必要界合起来给出该必要条件。",
+      "hypotheses": "2 * r 非负。比较 2r 乘三项最小值与最小公倍数，等价于分别用 2r 乘三项各自与同一个最小公倍数比较。",
+      "nonvacuity": "m=3、n=24、r=6 时，三项为三、六、三。2r 倍最小项为三十六，最小公倍数为二十四。",
+      "quantifiers": "对每一组已满足圈长、群阶、偶性和指数前提的参数计算此界。",
+      "scope_and_credit": "README 第 7–9 行的显示公式与 Target 第 16 行的右侧命题逐字命中。 https://arxiv.org/pdf/1905.04946v1#page=9 https://arxiv.org/pdf/1905.04946v1#page=12 https://arxiv.org/pdf/1905.04946v1#page=16",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "正向对原论文域成立。固定反例取 Γ = ZMod 6 × ZMod 6 × ZMod 2，m=3，n=24，数值界成立而逆向失败。",
+      "clause": "biconditional",
+      "conclusion": "正向从标号存在推出数值界，逆向从数值界推出标号存在。冻结文句 if and only if 与 Lean ↔ 表达相同的两个蕴含。",
+      "definitions": "左侧是给定 Γ 的标号和共同常数的存在命题，右侧为闭合于这些参数的不等式。",
+      "dependencies": "原作者的必要界在定理 3.1、3.2。Trureturing 的 diagonal_collision 使用有限圈索引、可交换加法和六倍湮灭。结果 result 用 hiff.mpr 取逆向，然后用标号的单射性推出矛盾。",
+      "hypotheses": "双向都处于同一组圈长、群阶、偶性及指数前提下，允许任意符合前提的参数。",
+      "nonvacuity": "令 L(i,j) 为候选标号，P(i,j)=L(i,j)+L(i+1,j+1)。比较 (i,j+1) 与 (i−1,j+2) 的权重，消去两个公共邻点后得 P(i,j)=P(i−2,j+2)。迭代三次得 P(i,j)=P(i,j+6)。沿对角线令 a(t)=L(t mod 3,t mod 24)，令 b(t)=a(t)+a(t+1)。b 以六为周期。把一块六项 b 交替相减相加，得到 a(t+6)−a(t)。每个六步块的增量相同，六次相加后因群指数为六得到 a(36)=a(0)。对应顶点 (0,12) 和 (0,0) 不同，故统一邻域和与单射不能并存。",
+      "quantifiers": "圈长、群及其实际指数以全称参数置于 ↔ 外。对同一参数组合比较存在性与数值界。",
+      "scope_and_credit": "README 第 5–9 行的双向判据及 Target 第 12–16 行逐字命中。猜想归于 Cichacz、Dyrlaga 与 Froncek。固定否证归于登记所引 Trureturing。 https://arxiv.org/pdf/1905.04946v1#page=16 https://github.com/the-omega-institute/trureturing/blob/86d77ee66fa486b65f0e8b407a49cf92c882aa6d/D5/S3/Combinatorics/Graph/CartesianProduct/CichaczTorusRefutation.lean#L69 https://github.com/the-omega-institute/trureturing/blob/86d77ee66fa486b65f0e8b407a49cf92c882aa6d/D5/S3/Combinatorics/Graph/CartesianProduct/CichaczTorusRefutation.lean#L128",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f5531c723674b3301a1fda2cb834c69e0beb26b76c1c0052f34f45ccf6e7ad11",
+  "repository": "lean4human/L4H-20261214-150735-EE28-GroupDistanceMagicCriterionForCartesianProductsOfCycles",
+  "reviewer_operation": "site-review-hVnmRpVTaAPJt5dJxVtKq-Y4A69Fp6HW-oYfrjnDkHw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261214-150735-EE28-GroupDistanceMagicCriterionForCartesianProductsOfCycles 的冻结登记修订为 1，题仓提交为 7ba58bc0dc590947388032972e19265d4e12079e。审核坐标与 HTTP 200 信封正文一致。README 的标题、陈述、来源及假设和实施请求及登记值逐字相等。登记的英中对应题面字段也与实施请求相同，登记另附 subjects。Target 原始 UTF-8 字节含末尾换行，与两份 JSON 解码后的 leanStatement 一致，SHA-256 为 52aec0ab104dedc86c6cbe513fe853a471ec4d2a66c39e1e1bcece1390ba34bd。README 的 SHA-256 为 eb28abca10d872ca713d5e60daa7e15f5ce72206834f8a3c55ff7e91db577a43。每条 excerpt 和 lean_fragment 分别是冻结 README 和 Target 的连续逐字片段。\n\n固定 PDF 的 SHA-256 为 87ce2765c337878f09d46f0d54f1654cdf7085e92c4c668a21a8dee4b5a6713f。PDF 第 16 页第 4 节原句为 “Conjecture 4.1. Let Γ be an Abelian group of an even order mn with exponent r. There exists a Γ-distance magic labeling of the Cartesian product Cₘ □ Cₙ if and only if 2r min{f(m), f(n), gcd(m, n)} ≥ lcm(m, n).” 转写合并断行并恢复积符号和下标。第 2–3 页给出圈长范围、笛卡尔积和标号定义，第 4 页给出指数及偶数阶约定，第 9 页给出 f。第 9 和 12 页的定理 3.1、3.2 分别排除 2r min{f(m), f(n)} 与 2r gcd(m,n) 严格小于 lcm(m,n) 的情形。取逆否并合取，得到 2r 乘三项最小值至少为 lcm(m,n)。第 15 页观察 3.5 处理互素范围。第 3 页问题 1.6 是 Froncek 的分类问题，第 4 页猜想 1.7 是 Cichacz 与 Froncek 关于经典距离幻图的命题。这里审核第 16 页提出的统一数值判据。 https://arxiv.org/pdf/1905.04946v1#page=2 https://arxiv.org/pdf/1905.04946v1#page=3 https://arxiv.org/pdf/1905.04946v1#page=4 https://arxiv.org/pdf/1905.04946v1#page=9 https://arxiv.org/pdf/1905.04946v1#page=12 https://arxiv.org/pdf/1905.04946v1#page=15 https://arxiv.org/pdf/1905.04946v1#page=16\n\n登记 authors 与 original-conjecture 的 origin.proposers 同序列出 Sylwia Cichacz、Paweł Dyrlaga、Dalibor Froncek，与首页作者及固定书目对应。PDF 首页抽取显示 Pawel，登记和固定书目采用 Paweł。首页 arXiv 边注标明 1905.04946v1 和 2019 年 5 月 13 日，页内另排 2024 年 11 月 27 日。冻结出处的 2019 年取自版本边注。期刊坐标为 Discrete Mathematics 343，2020 年，文章号 111807。论文第 3 页将群距离幻标号的引入归于参考文献 [5]，第 16 页列为 Froncek 2013 年的论文。两条必要界与猜想归于本论文三位作者。 https://arxiv.org/pdf/1905.04946v1#page=1 https://arxiv.org/pdf/1905.04946v1#page=3 https://arxiv.org/pdf/1905.04946v1#page=16 https://doi.org/10.1016/j.disc.2019.111807\n\n登记的 prior-solution 指向 Trureturing 固定提交 86d77ee66fa486b65f0e8b407a49cf92c882aa6d 的 result，引用角色和方向正确。固定 Lean 源、蓝图与 Solution.lean 的 SHA-256 依次为 b78e9fb8f85f2da9633e48d8717380c0f440306dd5438e958ef3a5358db58500、8aff71349f3eda288da3ea4b9ee535690997c94747dcf531fa9fcea915c2e763、c16397c32746e7eeae3bb146a00c9780e9be590ab92fc67a7b78eb27900dd5b7。展开 claim 中的 cycleFactor 和 hasMagicLabeling 后，量词、前提、邻域、求和和双向等价与冻结 Target 一致。第 128 行 result 的结论是 ¬ claim。Solution.lean 固定该提交并用 change 与 exact 闭合书面桥接。蓝图记录上游机器检查及对这一猜想的否证。本席只作静态对应，工作范围为原题、归功及给定实施件。冻结登记的 open-question 指原题的猜想形式，此处的 supported 指来源对应。优先权范围限于所给固定材料。 https://github.com/the-omega-institute/trureturing/blob/86d77ee66fa486b65f0e8b407a49cf92c882aa6d/D5/S3/Combinatorics/Graph/CartesianProduct/CichaczTorusRefutation.lean#L30 https://github.com/the-omega-institute/trureturing/blob/86d77ee66fa486b65f0e8b407a49cf92c882aa6d/D5/S3/Combinatorics/Graph/CartesianProduct/CichaczTorusRefutation.lean#L128 https://github.com/the-omega-institute/trureturing/blob/86d77ee66fa486b65f0e8b407a49cf92c882aa6d/Blueprint/D5/S3/Combinatorics/Graph/CartesianProduct/CichaczTorusRefutation.md#L43\n\n实际受理的 daugherty-conjecture-6-2 范例有 HTTP 200 审核回执，后续读回状态为 submitted，另有代理披露受理记录。此证据正文按固定 OpenAPI 的 ProblemReviewInput 与审核 schema 使用 revision、sourceRevision、targetDigest、proposal 和 audit 五个必填字段。proposal 双语 reading 各填三项纯文字，audit 用 supported 与逐条 matches。两组条款按同序用 id 和 clause 一一对应。",
+  "source_digest": "eb28abca10d872ca713d5e60daa7e15f5ce72206834f8a3c55ff7e91db577a43",
+  "target_id": "proposition"
+}
