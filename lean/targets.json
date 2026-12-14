@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-150735-EE28-GroupDistanceMagicCriterionForCartesianProductsOfCycles",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "52aec0ab104dedc86c6cbe513fe853a471ec4d2a66c39e1e1bcece1390ba34bd",
+      "source": {
+        "revision": "7ba58bc0dc590947388032972e19265d4e12079e",
+        "path": "README.md",
+        "sha256": "eb28abca10d872ca713d5e60daa7e15f5ce72206834f8a3c55ff7e91db577a43",
+        "authors": [
+          "Sylwia Cichacz",
+          "Paweł Dyrlaga",
+          "Dalibor Froncek"
+        ],
+        "locator": "Section Four, Conjecture Four dot One, page sixteen of the first arXiv version.",
+        "prior_credit": "The original paper's Theorems Three dot One and Three dot Two give necessary conditions. Trureturing later refuted the sufficient implication with a formally verified counterexample."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $m,n\\ge 3$ be integers, and let $\\Gamma$ be a finite abelian group of even order $mn$ and exponent $r$. The conjecture asserts that the Cartesian product $C_m\\square C_n$ admits a $\\Gamma$-distance magic labeling if and only if\n\n$$\n2r\\min\\{f(m),f(n),\\gcd(m,n)\\}\\ge \\operatorname{lcm}(m,n),\n$$\nwhere\n\n$$\nf(s)=\\begin{cases}\ns/4 & \\text{if }s\\equiv 0\\pmod{4},\\\\\ns/2 & \\text{if }s\\equiv 2\\pmod{4},\\\\\ns & \\text{if }s\\text{ is odd}.\n\\end{cases}\n$$",
+          "title": "Cichacz–Dyrlaga–Froncek Conjecture 4.1 on group distance magic labelings of Cartesian products of two cycles",
+          "value": "The conjecture asks whether a numerical bound from the cycle lengths and the group exponent characterizes exactly which abelian groups admit a distance magic labeling of a Cartesian product of cycles."
+        },
+        "zh": {
+          "statement": "设 $m,n\\ge 3$ 为整数，$\\Gamma$ 为阶等于偶数 $mn$、指数为 $r$ 的有限阿贝尔群。该猜想断言，笛卡尔积 $C_m\\square C_n$ 存在 $\\Gamma$-距离幻标号，当且仅当\n\n$$\n2r\\min\\{f(m),f(n),\\gcd(m,n)\\}\\ge \\operatorname{lcm}(m,n),\n$$\n其中\n\n$$\nf(s)=\\begin{cases}\ns/4 & s\\equiv 0\\pmod{4},\\\\\ns/2 & s\\equiv 2\\pmod{4},\\\\\ns & s\\equiv 1\\pmod{2}.\n\\end{cases}\n$$",
+          "title": "Cichacz、Dyrlaga 与 Froncek 关于两个圈的笛卡尔积的群距离幻标号猜想 4.1",
+          "value": "该猜想检验能否仅凭两个圈的长度和阿贝尔群的指数，通过一个数值不等式判定该群能否为这一笛卡尔积提供距离幻标号。"
+        }
+      }
+    }
+  }
 }
